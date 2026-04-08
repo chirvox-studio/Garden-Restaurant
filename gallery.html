@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden – Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#D4830A;--deep-amber:#B06A05;--cream:#FDF6E3;--dark:#1A0F00;--card-bg:#221500;--accent:#E8A020;--border:rgba(212,131,10,0.25);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--dark);color:var(--cream);}
+.nav-links{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;   /* reduced from 30px */
+    margin:0 auto;
+    padding:0;
+    flex:1;
+}
+
+.nav-links a{
+    font-size:.78rem;
+    letter-spacing:1px;
+    padding:26px 0 22px;
+}
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.3rem;
+    color:#E8A020;
+    text-decoration:none;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+    margin:0 auto;
+    padding:0;
+    flex:1;
+}
+
+.nav-links li{
+    list-style:none;
+}
+
+.nav-links a{
+    position:relative;
+    color:rgba(253,246,227,0.75);
+    text-decoration:none;
+    text-transform:uppercase;
+    font-size:.8rem;
+    letter-spacing:2px;
+    padding:26px 0 22px;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:14px;
+    width:0;
+    height:2px;
+    background:#E8A020;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:#E8A020;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+    width:100%;
+}
+
+.nav-wa{
+    background:#D4830A;
+    color:#fff;
+    text-decoration:none;
+    text-transform:uppercase;
+    font-size:.75rem;
+    letter-spacing:1px;
+    padding:10px 18px;
+    border-radius:2px;
+    white-space:nowrap;
+    margin-left:20px;
+    flex-shrink:0;
+}
+
+.nav-wa:hover{
+    background:#B06A05;
+}
+
+.menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:#FDF6E3;
+    font-size:1.8rem;
+    cursor:pointer;
+}
+
+/* MOBILE */
+@media (max-width:768px){
+
+    nav{
+        height:64px;
+        padding:0 18px;
+    }
+
+    .nav-wa{
+        display:none;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:64px;
+        left:0;
+        width:100%;
+        background:rgba(26,15,0,0.98);
+        flex-direction:column;
+        gap:0;
+        padding:12px 0;
+        border-top:1px solid rgba(212,131,10,0.18);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .nav-links li{
+        width:100%;
+        text-align:center;
+    }
+
+    .nav-links a{
+        display:block;
+        width:100%;
+        padding:16px 0;
+    }
+
+    .nav-links a::after{
+        left:50%;
+        transform:translateX(-50%);
+        bottom:8px;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after{
+        width:60px;
+    }
+}
+
+.page-banner{padding:140px 60px 70px;background:radial-gradient(ellipse at center top,#3D1F00 0%,var(--dark) 70%);position:relative;overflow:hidden;text-align:center;}
+.page-banner::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(212,131,10,0.1) 1px,transparent 1px);background-size:40px 40px;}
+.page-banner .tag{display:inline-block;border:1px solid var(--amber);color:var(--amber);padding:6px 20px;font-size:.68rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:20px;}
+.page-banner h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);}
+.page-banner h1 span{color:var(--amber);font-style:italic;}
+.page-banner p{color:rgba(253,246,227,0.6);font-size:.95rem;max-width:480px;margin:14px auto 0;font-weight:300;line-height:1.8;}
+
+/* GALLERY */
+#gallery{padding:80px 60px;background:#1A0F00;}
+.gallery-inner{max-width:1300px;margin:0 auto;}
+
+/* FILTER TABS */
+.filter-bar{display:flex;gap:10px;margin-bottom:40px;flex-wrap:wrap;}
+.fb{background:none;border:1px solid var(--border);color:rgba(253,246,227,0.6);padding:9px 24px;font-family:'Lato',sans-serif;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.3s;}
+.fb.active,.fb:hover{background:var(--amber);color:#fff;border-color:var(--amber);}
+
+/* MASONRY-STYLE GRID */
+.gallery-grid{columns:3;gap:16px;}
+@media(max-width:900px){.gallery-grid{columns:2;}}
+@media(max-width:500px){.gallery-grid{columns:1;}}
+.gal-item{break-inside:avoid;margin-bottom:16px;border:1px solid var(--border);overflow:hidden;position:relative;cursor:pointer;transition:.3s;}
+.gal-item:hover{border-color:rgba(212,131,10,0.5);}
+.gal-item:hover .gal-overlay{opacity:1;}
+.gal-box{display:flex;align-items:center;justify-content:center;font-size:4rem;width:100%;}
+.gal-box.tall{min-height:320px;}
+.gal-box.medium{min-height:220px;}
+.gal-box.short{min-height:160px;}
+.gal-overlay{position:absolute;inset:0;background:rgba(26,15,0,0.7);opacity:0;transition:.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.gal-overlay h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);}
+.gal-overlay p{font-size:.78rem;color:rgba(253,246,227,0.7);letter-spacing:1px;text-transform:uppercase;}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(10,6,0,0.95);z-index:1000;display:none;align-items:center;justify-content:center;padding:40px;}
+.lightbox.active{display:flex;}
+.lb-inner{max-width:600px;width:100%;text-align:center;}
+.lb-box{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:8rem;background:linear-gradient(135deg,#3D2000,#5A3000);border:1px solid var(--border);margin-bottom:20px;}
+.lb-title{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:8px;}
+.lb-desc{color:rgba(253,246,227,0.65);font-size:.9rem;}
+.lb-close{position:absolute;top:24px;right:32px;background:none;border:1px solid var(--border);color:var(--cream);width:44px;height:44px;cursor:pointer;font-size:1.2rem;transition:.3s;}
+.lb-close:hover{background:var(--amber);border-color:var(--amber);}
+
+/* INSTAGRAM STRIP */
+#insta{padding:60px 60px;background:linear-gradient(135deg,#1A0F00,#2A1500);}
+.insta-inner{max-width:1200px;margin:0 auto;text-align:center;}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:36px;}
+.insta-item{aspect-ratio:1/1;background:linear-gradient(135deg,#3D2000,#5A3000);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;transition:.3s;cursor:pointer;}
+.insta-item:hover{border-color:rgba(212,131,10,0.5);transform:scale(1.03);}
+.section-tag{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:12px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:16px;}
+
+footer{background:#0D0800;border-top:1px solid var(--border);padding:40px 60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--accent);}
+.footer-nav{display:flex;gap:28px;}
+.footer-nav a{color:rgba(253,246,227,0.4);text-decoration:none;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;transition:.3s;}
+.footer-nav a:hover{color:var(--accent);}
+.footer-text{color:rgba(253,246,227,0.3);font-size:.78rem;text-align:right;}
+@media(max-width:768px){nav{padding:14px 20px;}.nav-links{display:none;}.page-banner{padding:100px 20px 60px;}#gallery,#insta{padding:60px 20px;}.insta-grid{grid-template-columns:repeat(3,1fr);}footer{grid-template-columns:1fr;text-align:center;padding:30px 20px;}.footer-nav{justify-content:center;}.footer-text{text-align:center;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">🍛 Garden</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="reserve.html">Reserve</a></li>
+  </ul>
+  <a href="https://wa.me/91XXXXX XXXXX" class="nav-wa" target="_blank">📲 Reserve</a>
+</nav>
+
+<div class="page-banner">
+  <div class="tag">Photo Gallery</div>
+  <h1>A Feast for <span>the Eyes</span></h1>
+  <p>Behind every great dish is a story. Browse our kitchen, our food, and our moments.</p>
+</div>
+
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="filter-bar">
+      <button class="fb active">All</button>
+      <button class="fb">Food</button>
+      <button class="fb">Ambience</button>
+      <button class="fb">Kitchen</button>
+      <button class="fb">Events</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item" onclick="openLightbox('Butter Chicken','Our signature butter chicken — slow-cooked for 4 hours.')">
+        <div class="gal-box tall" style="background:linear-gradient(135deg,#5A2000,#8A3500);">🍗</div>
+        <div class="gal-overlay"><h3>Butter Chicken</h3><p>Signature Dish</p></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox('Tandoor at Work','Our master chef preparing naans in the clay tandoor.')">
+        <div class="gal-box medium" style="background:linear-gradient(135deg,#4A1800,#6A2800);">🔥</div>
+        <div class="gal-overlay"><h3>Tandoor at Work</h3><p>Kitchen</p></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox('Biryani Dum','Dum-sealed biryani pot, just before serving.')">
+        <div class="gal-box medium" style="background:linear-gradient(135deg,#3D1500,#5A2500);">🍚</div>
+        <div class="gal-overlay"><h3>Biryani Dum</h3><p>Food</p></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox('Evening Ambience','Our warm dining room glowing at dusk.')">
+        <div class="gal-box short" style="background:linear-gradient(135deg,#2A1200,#4A2200);">🕯️</div>
+        <div class="gal-overlay"><h3>Evening Ambience</h3><p>Ambience</p></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox('Spice Station','Hand-ground spices at our prep counter.')">
+        <div class="gal-box tall" style="background:linear-gradient(135deg,#6A2A00,#9A4000);">🌶️</div>
+        <div class="gal-overlay"><h3>Spice Station</h3><p>Kitchen</p></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox('Dal Makhani','Overnight-cooked black lentils, finished with cream.')">
+        <div class="gal-box short" style="background:linear-gradient(135deg,#3A1800,#5A2800);">🍲</div>
+        <div class="gal-overlay"><h3>Dal Makhani</h3><p>Food</p></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox('Outdoor Seating','Our garden dining area under string lights.')">
+        <div class="gal-box medium" style="background:linear-gradient(135deg,#1A1000,#3A2000);">🌿</div>
+        <div class="gal-overlay"><h3>Garden Dining</h3><p>Ambience</p></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox('Gulab Jamun','Warm, syrup-soaked dumplings — our dessert of choice.')">
+        <div class="gal-box short" style="background:linear-gradient(135deg,#5A3000,#7A4500);">🍮</div>
+        <div class="gal-overlay"><h3>Gulab Jamun</h3><p>Food</p></div>
+      </div>
+      <div class="gal-item" onclick="openLightbox('Paneer Tikka','Fresh paneer off the tandoor grill with peppers.')">
+        <div class="gal-box medium" style="background:linear-gradient(135deg,#4A2800,#6A3A00);">🍢</div>
+        <div class="gal-overlay"><h3>Paneer Tikka</h3><p>Food</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="insta">
+  <div class="insta-inner">
+    <div class="section-tag">Follow the Flavour</div>
+    <h2 class="section-title">@SpiceGardenBLG</h2>
+    <div class="insta-grid">
+      <div class="insta-item">🍛</div>
+      <div class="insta-item">🍗</div>
+      <div class="insta-item">🔥</div>
+      <div class="insta-item">🌶️</div>
+      <div class="insta-item">🍮</div>
+      <div class="insta-item">🫓</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('active')">✕</button>
+  <div class="lb-inner">
+    <div class="lb-box" id="lb-icon">🍛</div>
+    <h2 class="lb-title" id="lb-title">Dish Name</h2>
+    <p class="lb-desc" id="lb-desc">Description</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">🍛 Garden Restaurant</div>
+  <nav class="footer-nav">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a><a href="reserve.html">Reserve</a>
+  </nav>
+  <div class="footer-text">© 2025 Garden · </div>
+</footer>
+
+<script>
+const icons = {'Butter Chicken':'🍗','Tandoor at Work':'🔥','Biryani Dum':'🍚','Evening Ambience':'🕯️','Spice Station':'🌶️','Dal Makhani':'🍲','Outdoor Seating':'🌿','Gulab Jamun':'🍮','Paneer Tikka':'🍢'};
+function openLightbox(title,desc){
+  document.getElementById('lb-title').textContent=title;
+  document.getElementById('lb-desc').textContent=desc;
+  document.getElementById('lb-icon').textContent=icons[title]||'🍛';
+  document.getElementById('lightbox').classList.add('active');
+}
+function closeLightbox(e){if(e.target===document.getElementById('lightbox'))document.getElementById('lightbox').classList.remove('active');}
+document.querySelectorAll('.fb').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));this.classList.add('active');});});
+</script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden – Reserve a Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#D4830A;--deep-amber:#B06A05;--cream:#FDF6E3;--dark:#1A0F00;--card-bg:#221500;--accent:#E8A020;--border:rgba(212,131,10,0.25);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--dark);color:var(--cream);}
+.nav-links{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;   /* reduced from 30px */
+    margin:0 auto;
+    padding:0;
+    flex:1;
+}
+
+.nav-links a{
+    font-size:.78rem;
+    letter-spacing:1px;
+    padding:26px 0 22px;
+}
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.3rem;
+    color:#E8A020;
+    text-decoration:none;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+    margin:0 auto;
+    padding:0;
+    flex:1;
+}
+
+.nav-links li{
+    list-style:none;
+}
+
+.nav-links a{
+    position:relative;
+    color:rgba(253,246,227,0.75);
+    text-decoration:none;
+    text-transform:uppercase;
+    font-size:.8rem;
+    letter-spacing:2px;
+    padding:26px 0 22px;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:14px;
+    width:0;
+    height:2px;
+    background:#E8A020;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:#E8A020;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+    width:100%;
+}
+
+.nav-wa{
+    background:#D4830A;
+    color:#fff;
+    text-decoration:none;
+    text-transform:uppercase;
+    font-size:.75rem;
+    letter-spacing:1px;
+    padding:10px 18px;
+    border-radius:2px;
+    white-space:nowrap;
+    margin-left:20px;
+    flex-shrink:0;
+}
+
+.nav-wa:hover{
+    background:#B06A05;
+}
+
+.menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:#FDF6E3;
+    font-size:1.8rem;
+    cursor:pointer;
+}
+
+/* MOBILE */
+@media (max-width:768px){
+
+    nav{
+        height:64px;
+        padding:0 18px;
+    }
+
+    .nav-wa{
+        display:none;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:64px;
+        left:0;
+        width:100%;
+        background:rgba(26,15,0,0.98);
+        flex-direction:column;
+        gap:0;
+        padding:12px 0;
+        border-top:1px solid rgba(212,131,10,0.18);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .nav-links li{
+        width:100%;
+        text-align:center;
+    }
+
+    .nav-links a{
+        display:block;
+        width:100%;
+        padding:16px 0;
+    }
+
+    .nav-links a::after{
+        left:50%;
+        transform:translateX(-50%);
+        bottom:8px;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after{
+        width:60px;
+    }
+}
+
+.page-banner{padding:140px 60px 70px;background:radial-gradient(ellipse at center top,#3D1F00 0%,var(--dark) 70%);position:relative;overflow:hidden;text-align:center;}
+.page-banner::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(212,131,10,0.1) 1px,transparent 1px);background-size:40px 40px;}
+.page-banner .tag{display:inline-block;border:1px solid var(--amber);color:var(--amber);padding:6px 20px;font-size:.68rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:20px;}
+.page-banner h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);}
+.page-banner h1 span{color:var(--amber);font-style:italic;}
+.page-banner p{color:rgba(253,246,227,0.6);font-size:.95rem;max-width:480px;margin:14px auto 0;font-weight:300;line-height:1.8;}
+.section-tag{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:12px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:16px;}
+.divider{width:50px;height:2px;background:var(--amber);margin-bottom:36px;}
+
+/* LOCATION */
+#location{padding:90px 60px;background:linear-gradient(135deg,#1A0F00,#2A1500);}
+.loc-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.loc-map{background:linear-gradient(135deg,#2A1500,#3D2000);border:1px solid var(--border);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,131,10,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(212,131,10,0.08) 1px,transparent 1px);background-size:40px 40px;}
+.map-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-65%);font-size:3rem;animation:pinBounce 2s ease-in-out infinite;z-index:2;}
+.map-label{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:var(--amber);color:#fff;padding:8px 20px;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+.loc-detail{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid rgba(212,131,10,0.15);}
+.loc-detail:last-of-type{border-bottom:none;}
+.ld-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px;}
+.ld-body h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--amber);margin-bottom:6px;}
+.ld-body p{font-size:.88rem;color:rgba(253,246,227,0.68);line-height:1.7;}
+.wa-btn{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:#fff;padding:14px 28px;text-decoration:none;font-size:.84rem;letter-spacing:1px;margin-top:28px;transition:.3s;}
+.wa-btn:hover{background:#1da851;}
+
+/* RESERVATION FORM */
+#reservation{padding:90px 60px;background:#1A0F00;}
+.res-inner{max-width:900px;margin:0 auto;}
+.res-intro{color:rgba(253,246,227,0.65);font-size:.95rem;line-height:1.8;margin-bottom:50px;max-width:600px;}
+.res-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fg{display:flex;flex-direction:column;gap:8px;}
+.fg.full{grid-column:span 2;}
+.fg label{font-size:.7rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);}
+.fg input,.fg select,.fg textarea{background:rgba(212,131,10,0.05);border:1px solid var(--border);color:var(--cream);padding:13px 16px;font-family:'Lato',sans-serif;font-size:.92rem;outline:none;transition:.3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--amber);background:rgba(212,131,10,0.09);}
+.fg select option{background:#1A0F00;}
+.fg textarea{min-height:100px;resize:vertical;}
+.submit-btn{grid-column:span 2;background:var(--amber);color:#fff;border:none;padding:16px;font-family:'Lato',sans-serif;font-size:.88rem;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:.3s;font-weight:700;}
+.submit-btn:hover{background:var(--deep-amber);}
+.or-divider{grid-column:span 2;display:flex;align-items:center;gap:16px;color:rgba(253,246,227,0.3);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin:10px 0;}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.wa-form-btn{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:12px;background:#25D366;color:#fff;padding:14px;text-decoration:none;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;transition:.3s;}
+.wa-form-btn:hover{background:#1da851;}
+
+/* POLICIES */
+#policies{padding:60px 60px;background:linear-gradient(135deg,#2A1500,#1A0F00);}
+.pol-inner{max-width:1200px;margin:0 auto;}
+.pol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.pol-card{padding:28px;border:1px solid var(--border);background:rgba(212,131,10,0.04);}
+.pol-card .pol-icon{font-size:1.8rem;margin-bottom:12px;}
+.pol-card h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:8px;color:var(--accent);}
+.pol-card p{font-size:.83rem;color:rgba(253,246,227,0.6);line-height:1.7;}
+
+footer{background:#0D0800;border-top:1px solid var(--border);padding:40px 60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--accent);}
+.footer-nav{display:flex;gap:28px;}
+.footer-nav a{color:rgba(253,246,227,0.4);text-decoration:none;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;transition:.3s;}
+.footer-nav a:hover{color:var(--accent);}
+.footer-text{color:rgba(253,246,227,0.3);font-size:.78rem;text-align:right;}
+@keyframes pinBounce{0%,100%{transform:translate(-50%,-65%)}50%{transform:translate(-50%,-85%)}}
+@media(max-width:768px){nav{padding:14px 20px;}.nav-links{display:none;}.page-banner{padding:100px 20px 60px;}#location,#reservation,#policies{padding:60px 20px;}.loc-inner{grid-template-columns:1fr;}.res-form{grid-template-columns:1fr;}.fg.full,.submit-btn,.or-divider,.wa-form-btn{grid-column:span 1;}.pol-grid{grid-template-columns:1fr;}footer{grid-template-columns:1fr;text-align:center;padding:30px 20px;}.footer-nav{justify-content:center;}.footer-text{text-align:center;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">🍛 Garden</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="reserve.html" class="active">Reserve</a></li>
+  </ul>
+  <a href="https://wa.me/91XXXXX XXXXX" class="nav-wa" target="_blank">📲 Reserve</a>
+</nav>
+
+<div class="page-banner">
+  <div class="tag">Reservations & Location</div>
+  <h1>Find Us &amp; <span>Book Your Table</span></h1>
+  <p>Reserve a table in minutes. Walk-ins welcome, but reservations ensure the best experience.</p>
+</div>h
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="loc-inner">
+    <div>
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title">We're in the<br><em>Heart of </em></h2>
+      <div class="divider"></div>
+      <div class="loc-detail">
+        <div class="ld-icon">📍</div>
+        <div class="ld-body"><h4>Address</h4><p>42, MG Road, Near City Mall<br>,  — </p></div>
+      </div>
+      <div class="loc-detail">
+        <div class="ld-icon">🕐</div>
+        <div class="ld-body"><h4>Opening Hours</h4><p>Monday – Saturday: 12:00 PM – 11:00 PM<br>Sunday: 12:00 PM – 10:30 PM<br>Last orders 30 minutes before closing</p></div>
+      </div>
+      <div class="loc-detail">
+        <div class="ld-icon">📞</div>
+        <div class="ld-body"><h4>Phone</h4><p>+91 XXXXX XXXXX (Reservations)<br>+91 XXXXX XXXXX (Takeaway)</p></div>
+      </div>
+      <div class="loc-detail">
+        <div class="ld-icon">🚗</div>
+        <div class="ld-body"><h4>Parking</h4><p>Free parking available in City Mall basement.<br>Valet parking on weekends after 7 PM.</p></div>
+      </div>
+      <a href="https://wa.me/XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20reserve%20a%20table%20at%20Spice%20Garden" class="wa-btn" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.532 5.86L.073 23.927l6.244-1.635A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.66-.49-5.21-1.352l-.374-.222-3.872 1.014 1.04-3.796-.244-.39A9.975 9.975 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Reserve on WhatsApp
+      </a>
+    </div>
+    <div class="loc-map">
+      <div class="map-grid"></div>
+      <div class="map-pin">📍</div>
+      <div class="map-label">Garden Restaurant</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION FORM -->
+<section id="reservation">
+  <div class="res-inner">
+    <div class="section-tag">Book a Table</div>
+    <h2 class="section-title">Reserve Your Evening</h2>
+    <div class="divider"></div>
+    <p class="res-intro">Fill in the form below and we'll confirm your reservation within 30 minutes. Prefer instant confirmation? Use the WhatsApp button.</p>
+    <div class="res-form">
+      <div class="fg"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+      <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+      <div class="fg"><label>Reservation Date</label><input type="date"></div>
+      <div class="fg"><label>Preferred Time</label><input type="time"></div>
+      <div class="fg"><label>Number of Guests</label>
+        <select>
+          <option>1 Guest</option><option>2 Guests</option><option>3–4 Guests</option>
+          <option>5–6 Guests</option><option>7–8 Guests</option><option>Large Group (9+)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Seating Preference</label>
+        <select><option>No Preference</option><option>Indoor – AC</option><option>Indoor – Non-AC</option><option>Outdoor Garden</option><option>Private Dining Room</option></select>
+      </div>
+      <div class="fg"><label>Occasion</label>
+        <select><option>Regular Dining</option><option>Birthday Celebration</option><option>Anniversary</option><option>Business Lunch / Dinner</option><option>Family Get-together</option><option>Date Night</option></select>
+      </div>
+      <div class="fg"><label>Email (Optional)</label><input type="email" placeholder="For confirmation email"></div>
+      <div class="fg full"><label>Special Requests</label>
+        <textarea placeholder="Dietary requirements, allergens, seating preferences, cake ordering, decoration..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="alert('Reservation submitted! We will confirm via phone or WhatsApp within 30 minutes. 🍛')">Confirm Reservation</button>
+      <div class="or-divider">or</div>
+      <a href="https://wa.me/91XXXXX XXXXX?text=Hi%2C%20I%27d%20like%20to%20make%20a%20reservation" class="wa-form-btn" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.532 5.86L.073 23.927l6.244-1.635A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.66-.49-5.21-1.352l-.374-.222-3.872 1.014 1.04-3.796-.244-.39A9.975 9.975 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Reserve Instantly via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- POLICIES -->
+<section id="policies">
+  <div class="pol-inner">
+    <div class="section-tag">Good to Know</div>
+    <h2 class="section-title">Dining Policies</h2>
+    <div class="divider"></div>
+    <div class="pol-grid">
+      <div class="pol-card"><div class="pol-icon">⏰</div><h4>Reservation Hold</h4><p>We hold your table for 15 minutes past the reserved time. Please call if you're running late — we're happy to accommodate.</p></div>
+      <div class="pol-card"><div class="pol-icon">🎂</div><h4>Celebrations</h4><p>Hosting a birthday or anniversary? Let us know in advance and we'll arrange decorations, a complimentary dessert, and a surprise.</p></div>
+      <div class="pol-card"><div class="pol-icon">🌿</div><h4>Dietary Needs</h4><p>We cater to vegetarian, vegan, Jain, and gluten-aware diners. Please mention your requirements when booking — our kitchen is flexible.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🍛 Garden Restaurant</div>
+  <nav class="footer-nav">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a><a href="reserve.html">Reserve</a>
+  </nav>
+  <div class="footer-text">© 2025 Garden · </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
